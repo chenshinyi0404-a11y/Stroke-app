@@ -52,6 +52,24 @@
       padding: 6px 14px;
       border-radius: 20px;
     }
+    .lesson-bar {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .lesson-select {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 17px;
+      font-weight: bold;
+      color: #78350F;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      border-radius: 12px;
+      outline: none;
+    }
     .custom-bar {
       width: 100%;
       max-width: 560px;
@@ -190,9 +208,27 @@
     <div class="score-box">⭐ <span id="star-count">0</span> 顆星</div>
   </header>
 
+  <!-- 課次選擇選單 -->
+  <div class="lesson-bar">
+    <select id="lesson-select" class="lesson-select" onchange="changeLesson()">
+      <option value="1">第一課（16字）</option>
+      <option value="2">第二課（16字）</option>
+      <option value="3">第三課（17字）</option>
+      <option value="4">第四課（17字）</option>
+      <option value="5">第五課（16字）</option>
+      <option value="6">第六課（17字）</option>
+      <option value="7">第七課（18字）</option>
+      <option value="8">第八課（18字）</option>
+      <option value="9">第九課（17字）</option>
+      <option value="10">第十課（18字）</option>
+      <option value="11">第十一課（18字）</option>
+      <option value="12">第十二課（18字）</option>
+    </select>
+  </div>
+
   <!-- 家長／孩子自訂生字區 -->
   <div class="custom-bar">
-    <input type="text" id="custom-input" placeholder="輸入本週生字（例如：學寫字台灣）">
+    <input type="text" id="custom-input" placeholder="或在此輸入額外練習生字">
     <button class="btn" onclick="loadCustomChars()">載入生字</button>
   </div>
 
@@ -226,8 +262,23 @@
   </div>
 
   <script>
-    // 預設易錯筆順生字庫（可隨時在上方輸入框替換）
-    let chars = ['永', '春', '國', '小', '學', '寫', '字', '火', '方', '乃'];
+    // 本冊第一課至第十二課生字資料庫
+    const lessonsData = {
+      1: ['蚊', '帳', '洲', '瘧', '疾', '死', '叮', '存', '募', '集', '寄', '贈', '獎', '狀', '藏', '誌', '基', '赴'],
+      2: ['德', '乎', '血', '攝', '颱', '錄', '哀', '巒', '縱', '臍', '禍', '殘', '檳', '榔', '降', '鏟', '汙', '斷'],
+      3: ['峭', '勁', '聳', '飢', '隱', '扯', '銳', '箭', '韌', '虯', '鬚', '茂', '止', '蔓', '藉', '豐', '挫', '折'],
+      4: ['恆', '澄', '穗', '養', '源', '藝', '樸', '堆', '撿', '巾', '痠', '素', '尊', '嚴', '勞', '怨', '慷', '慨', '滋'],
+      5: ['譽', '務', '聯', '核', '申', '局', '訟', '註', '冊', '企', '毅', '歷', '英', '銷', '售', '勝', '霸', '項'],
+      6: ['娛', '汽', '哨', '典', '框', '劇', '父', '責', '判', '鳴', '穎', '獲', '佳', '膩', '效', '隊', '益', '貌', '官', '增'],
+      7: ['逆', '穩', '憐', '競', '抗', '逸', '鄰', '脈', '絡', '緻', '弱', '噴', '嚏', '織', '碌', '盎', '膽', '圈', '疲'],
+      8: ['坦', '性', '恐', '怖', '組', '占', '播', '控', '制', '傷', '攻', '擊', '權', '脅', '復', '武', '撼', '懼'],
+      9: ['維', '戰', '崎', '嶇', '拳', '癌', '症', '銅', '牌', '屢', '減', '予', '幼', '椰', '即', '腐', '衝', '鍛', '鍊'],
+      10: ['唐', '恬', '罷', '暮', '掩', '柴', '扉', '歸', '畢', '陋', '傍', '確', '閒', '詠', '幽', '眠', '職', '吟', '曠'],
+      11: ['駭', '疤', '痕', '罐', '咚', '碰', '傾', '寮', '營', '殺', '崇', '置', '奄', '翼', '祈', '禱', '吼', '喉', '嚨'],
+      12: ['烈', '暈', '昏', '艙', '途', '捲', '喪', '獸', '渾', '擱', '礁', '筏', '塌', '捏', '燒', '白', '烤', '爐', '欲']
+    };
+
+    let chars = lessonsData[1];
     let currentIndex = 0;
     let currentMode = 'demo'; // demo | trace | dictation
     let writer = null;
@@ -235,6 +286,15 @@
     let completedSet = new Set();
 
     document.getElementById('star-count').textContent = stars;
+
+    function changeLesson() {
+      const lessonNum = document.getElementById('lesson-select').value;
+      chars = lessonsData[lessonNum];
+      currentIndex = 0;
+      completedSet.clear();
+      renderCharList();
+      initWriter();
+    }
 
     function renderCharList() {
       const container = document.getElementById('char-list');
@@ -256,7 +316,6 @@
 
     function loadCustomChars() {
       const raw = document.getElementById('custom-input').value;
-      // 只保留中文字
       const filtered = raw.match(/[\u4e00-\u9fa5]/g);
       if (!filtered || filtered.length === 0) {
         alert('請輸入至少一個國字喔！');
@@ -308,8 +367,8 @@
         highlightColor: '#F59E0B',
         drawingColor: '#2563EB',
         drawingWidth: 16,
-        leniency: 1.35, // 放寬容錯率，適合國小學童手寫
-        showHintAfterMisses: 2 // 錯2次自動閃爍提示下一筆
+        leniency: 1.35,
+        showHintAfterMisses: 2
       });
 
       if (currentMode === 'demo') {
