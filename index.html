@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- iPad 桌面全螢幕 APP 設定 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="國字筆順">
+  <title>國小國字筆順練習</title>
+  <!-- 載入 Hanzi Writer 筆順引擎 -->
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: #FFFDF7;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    header {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 10px 16px;
+      background: #FFF3D1;
+      border-radius: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #6B4423;
+    }
+    .score-box {
+      font-size: 18px;
+      font-weight: bold;
+      color: #D97706;
+      background: #FFF;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+    .custom-bar {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .custom-bar input {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 16px;
+      border: 2px solid #E5E7EB;
+      border-radius: 12px;
+      outline: none;
+      user-select: text;
+    }
+    .custom-bar input:focus {
+      border-color: #F59E0B;
+    }
+    .btn {
+      padding: 10px 16px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #F59E0B;
+      color: white;
+      transition: transform 0.1s;
+    }
+    .btn:active {
+      transform: scale(0.96);
+    }
+    .char-list {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      justify-content: center;
+    }
+    .char-chip {
+      width: 44px;
+      height: 44px;
+      font-size: 22px;
+      font-weight: bold;
+      border: 2px solid #FCD34D;
+      background: #FFF;
+      color: #78350F;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .char-chip.active {
+      background: #F59E0B;
+      color: #FFF;
+      border-color: #D97706;
+    }
+    .char-chip.done {
+      border-color: #10B981;
+      background: #ECFDF5;
+      color: #065F46;
+    }
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 20px;
+      border: 2px solid #E5E7EB;
+      background: #FFF;
+      color: #4B5563;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #3B82F6;
+      color: #FFF;
+      border-color: #2563EB;
+    }
+    /* 田字格容器 */
+    .grid-wrapper {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      background: #FFF;
+      border: 4px solid #EF4444;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      touch-action: none;
+      margin-bottom: 14px;
+    }
+    .grid-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #character-target {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .status-msg {
+      min-height: 28px;
+      font-size: 17px;
+      font-weight: bold;
+      color: #059669;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-secondary {
+      background: #E5E7EB;
+      color: #374151;
+    }
+    .btn-speak {
+      background: #10B981;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="title">✏️ 國小國字筆順練習</div>
+    <div class="score-box">⭐ <span id="star-count">0</span> 顆星</div>
+  </header>
+
+  <!-- 家長／孩子自訂生字區 -->
+  <div class="custom-bar">
+    <input type="text" id="custom-input" placeholder="輸入本週生字（例如：學寫字台灣）">
+    <button class="btn" onclick="loadCustomChars()">載入生字</button>
+  </div>
+
+  <!-- 生字選擇按鈕列 -->
+  <div class="char-list" id="char-list"></div>
+
+  <!-- 三階段練習模式切換 -->
+  <div class="mode-tabs">
+    <button class="tab-btn active" id="tab-demo" onclick="setMode('demo')">1. 看筆順示範</button>
+    <button class="tab-btn" id="tab-trace" onclick="setMode('trace')">2. 描紅練習</button>
+    <button class="tab-btn" id="tab-dictation" onclick="setMode('dictation')">3. 默寫挑戰</button>
+  </div>
+
+  <!-- 田字格手寫區 -->
+  <div class="grid-wrapper">
+    <svg class="grid-lines" width="100%" height="100%" viewBox="0 0 300 300">
+      <line x1="150" y1="0" x2="150" y2="300" stroke="#FCA5A5" stroke-width="2" stroke-dasharray="6,6"/>
+      <line x1="0" y1="150" x2="300" y2="150" stroke="#FCA5A5" stroke-width="2" stroke-dasharray="6,6"/>
+      <line x1="0" y1="0" x2="300" y2="300" stroke="#FEE2E2" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <line x1="300" y1="0" x2="0" y2="300" stroke="#FEE2E2" stroke-width="1.5" stroke-dasharray="4,4"/>
+    </svg>
+    <div id="character-target"></div>
+  </div>
+
+  <div class="status-msg" id="status-msg">請點選下方按鈕開始練習</div>
+
+  <div class="controls">
+    <button class="btn btn-speak" onclick="speakChar()">🔊 唸出國字</button>
+    <button class="btn btn-secondary" onclick="resetCurrent()">🔄 重新練習本字</button>
+    <button class="btn" onclick="nextChar()">➡️ 下一個字</button>
+  </div>
+
+  <script>
+    // 預設易錯筆順生字庫（可隨時在上方輸入框替換）
+    let chars = ['永', '春', '國', '小', '學', '寫', '字', '火', '方', '乃'];
+    let currentIndex = 0;
+    let currentMode = 'demo'; // demo | trace | dictation
+    let writer = null;
+    let stars = parseInt(localStorage.getItem('stroke_stars') || '0');
+    let completedSet = new Set();
+
+    document.getElementById('star-count').textContent = stars;
+
+    function renderCharList() {
+      const container = document.getElementById('char-list');
+      container.innerHTML = '';
+      chars.forEach((ch, idx) => {
+        const btn = document.createElement('div');
+        btn.className = 'char-chip' +
+          (idx === currentIndex ? ' active' : '') +
+          (completedSet.has(ch) ? ' done' : '');
+        btn.textContent = ch;
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderCharList();
+          initWriter();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function loadCustomChars() {
+      const raw = document.getElementById('custom-input').value;
+      // 只保留中文字
+      const filtered = raw.match(/[\u4e00-\u9fa5]/g);
+      if (!filtered || filtered.length === 0) {
+        alert('請輸入至少一個國字喔！');
+        return;
+      }
+      chars = [...new Set(filtered)];
+      currentIndex = 0;
+      completedSet.clear();
+      renderCharList();
+      initWriter();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + mode).classList.add('active');
+      initWriter();
+    }
+
+    function speakChar() {
+      const ch = chars[currentIndex];
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(ch);
+        utter.lang = 'zh-TW';
+        utter.rate = 0.85;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function initWriter() {
+      const target = document.getElementById('character-target');
+      target.innerHTML = '';
+      const ch = chars[currentIndex];
+      const msgEl = document.getElementById('status-msg');
+
+      const showOutline = (currentMode !== 'dictation');
+
+      writer = HanziWriter.create('character-target', ch, {
+        width: 292,
+        height: 292,
+        padding: 18,
+        showOutline: showOutline,
+        showCharacter: (currentMode === 'demo'),
+        strokeAnimationSpeed: 0.9,
+        delayBetweenStrokes: 400,
+        strokeColor: '#1F2937',
+        outlineColor: '#D1D5DB',
+        highlightColor: '#F59E0B',
+        drawingColor: '#2563EB',
+        drawingWidth: 16,
+        leniency: 1.35, // 放寬容錯率，適合國小學童手寫
+        showHintAfterMisses: 2 // 錯2次自動閃爍提示下一筆
+      });
+
+      if (currentMode === 'demo') {
+        msgEl.style.color = '#2563EB';
+        msgEl.textContent = `正在示範「${ch}」的標準筆順...`;
+        speakChar();
+        writer.animateCharacter({
+          onComplete: () => {
+            msgEl.textContent = `示範完成！可點選「2. 描紅練習」開始寫字`;
+          }
+        });
+      } else {
+        msgEl.style.color = '#D97706';
+        msgEl.textContent = currentMode === 'trace'
+          ? `請沿著灰色字形描寫「${ch}」`
+          : `默寫挑戰！請寫出「${ch}」`;
+        speakChar();
+        writer.quiz({
+          onMistake: function() {
+            msgEl.style.color = '#DC2626';
+            msgEl.textContent = '筆順或方向不太對喔，再試一次！';
+          },
+          onCorrectStroke: function(strokeData) {
+            msgEl.style.color = '#059669';
+            msgEl.textContent = `很棒！還剩 ${strokeData.strokesRemaining} 筆`;
+          },
+          onComplete: function(summaryData) {
+            const earned = summaryData.totalMistakes === 0 ? 3 : (summaryData.totalMistakes <= 2 ? 2 : 1);
+            stars += earned;
+            localStorage.setItem('stroke_stars', stars);
+            document.getElementById('star-count').textContent = stars;
+            completedSet.add(ch);
+            renderCharList();
+            msgEl.style.color = '#059669';
+            msgEl.textContent = `🎉 太棒了！完成「${ch}」，獲得 ${earned} 顆星！`;
+          }
+        });
+      }
+    }
+
+    function resetCurrent() {
+      initWriter();
+    }
+
+    function nextChar() {
+      currentIndex = (currentIndex + 1) % chars.length;
+      renderCharList();
+      initWriter();
+    }
+
+    // 啟動初始化
+    renderCharList();
+    initWriter();
+  </script>
+</body>
+</html>
