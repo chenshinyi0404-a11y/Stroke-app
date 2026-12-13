@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
@@ -18,7 +18,7 @@
     }
     body {
       margin: 0;
-      padding: 16px;
+      padding: 14px;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
       background-color: #FFFDF7;
       color: #333;
@@ -29,11 +29,11 @@
     }
     header {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       padding: 10px 16px;
       background: #FFF3D1;
       border-radius: 16px;
@@ -44,25 +44,170 @@
       font-weight: bold;
       color: #6B4423;
     }
+    .header-right {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
     .score-box {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: bold;
       color: #D97706;
       background: #FFF;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 20px;
     }
-    .lesson-bar {
+    .shop-toggle-btn {
+      font-size: 15px;
+      font-weight: bold;
+      background: #EC4899;
+      color: #FFF;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    /* 小玩偶展示舞台 */
+    .pet-stage {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
+      background: linear-gradient(135deg, #FDF2F8 0%, #EFF6FF 100%);
+      border: 2px solid #FBCFE8;
+      border-radius: 16px;
+      padding: 10px 16px;
+      margin-bottom: 10px;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pet-avatar-box {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      background: #FFF;
+      border-radius: 50%;
+      border: 3px solid #F472B6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      box-shadow: 0 3px 8px rgba(244,114,182,0.2);
+      flex-shrink: 0;
+    }
+    .pet-hat {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 26px;
+      pointer-events: none;
+    }
+    .pet-glasses {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+      pointer-events: none;
+    }
+    .pet-neck {
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 22px;
+      pointer-events: none;
+    }
+    .pet-side {
+      position: absolute;
+      bottom: 4px;
+      right: -10px;
+      font-size: 24px;
+      pointer-events: none;
+    }
+    .pet-info {
+      flex: 1;
+      margin-left: 14px;
+    }
+    .pet-speech {
+      font-size: 15px;
+      font-weight: bold;
+      color: #831843;
+      background: #FFF;
+      padding: 8px 12px;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    /* 商店抽屜區塊 */
+    .shop-panel {
+      display: none;
+      width: 100%;
+      max-width: 580px;
+      background: #FFF;
+      border: 2px solid #F472B6;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .shop-panel.open {
+      display: block;
+    }
+    .shop-section-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #9D174D;
+      margin: 6px 0 8px 0;
+    }
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       margin-bottom: 10px;
     }
+    .shop-item {
+      border: 2px solid #F3F4F6;
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      background: #FAFAFA;
+      cursor: pointer;
+    }
+    .shop-item.owned {
+      border-color: #A7F3D0;
+      background: #ECFDF5;
+    }
+    .shop-item.equipped {
+      border-color: #EC4899;
+      background: #FDF2F8;
+    }
+    .shop-emoji {
+      font-size: 26px;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .shop-name {
+      font-size: 12px;
+      font-weight: bold;
+      color: #374151;
+    }
+    .shop-price {
+      font-size: 11px;
+      font-weight: bold;
+      color: #D97706;
+      margin-top: 2px;
+    }
+    .lesson-bar {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
     .lesson-select {
       flex: 1;
-      padding: 10px 14px;
-      font-size: 17px;
+      padding: 9px 12px;
+      font-size: 16px;
       font-weight: bold;
       color: #78350F;
       background: #FEF3C7;
@@ -72,55 +217,51 @@
     }
     .custom-bar {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       display: flex;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .custom-bar input {
       flex: 1;
-      padding: 10px 14px;
-      font-size: 16px;
+      padding: 9px 12px;
+      font-size: 15px;
       border: 2px solid #E5E7EB;
       border-radius: 12px;
       outline: none;
       user-select: text;
     }
-    .custom-bar input:focus {
-      border-color: #F59E0B;
-    }
     .btn {
-      padding: 10px 16px;
-      font-size: 16px;
+      padding: 9px 14px;
+      font-size: 15px;
       font-weight: bold;
       border: none;
       border-radius: 12px;
       cursor: pointer;
       background: #F59E0B;
       color: white;
-      transition: transform 0.1s;
     }
     .btn:active {
       transform: scale(0.96);
     }
     .char-list {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 7px;
+      margin-bottom: 12px;
       justify-content: center;
     }
     .char-chip {
-      width: 44px;
-      height: 44px;
-      font-size: 22px;
+      width: 42px;
+      height: 42px;
+      font-size: 21px;
       font-weight: bold;
       border: 2px solid #FCD34D;
       background: #FFF;
       color: #78350F;
-      border-radius: 12px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -139,10 +280,10 @@
     .mode-tabs {
       display: flex;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .tab-btn {
-      padding: 8px 16px;
+      padding: 8px 14px;
       font-size: 15px;
       font-weight: bold;
       border-radius: 20px;
@@ -156,17 +297,16 @@
       color: #FFF;
       border-color: #2563EB;
     }
-    /* 田字格容器 */
     .grid-wrapper {
       position: relative;
-      width: 300px;
-      height: 300px;
+      width: 280px;
+      height: 280px;
       background: #FFF;
       border: 4px solid #EF4444;
       border-radius: 16px;
       box-shadow: 0 6px 16px rgba(0,0,0,0.08);
       touch-action: none;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .grid-lines {
       position: absolute;
@@ -179,11 +319,11 @@
       height: 100%;
     }
     .status-msg {
-      min-height: 28px;
-      font-size: 17px;
+      min-height: 26px;
+      font-size: 16px;
       font-weight: bold;
       color: #059669;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       text-align: center;
     }
     .controls {
@@ -204,29 +344,54 @@
 <body>
 
   <header>
-    <div class="title">✏️ 國小國字筆順練習</div>
-    <div class="score-box">⭐ <span id="star-count">0</span> 顆星</div>
+    <div class="title">✏️ 國字筆順練習</div>
+    <div class="header-right">
+      <div class="score-box">⭐ <span id="star-count">0</span></div>
+      <button class="shop-toggle-btn" onclick="toggleShop()">🎁 玩偶換裝屋</button>
+    </div>
   </header>
+
+  <!-- 陪伴小玩偶舞台 -->
+  <div class="pet-stage">
+    <div class="pet-avatar-box">
+      <span id="pet-base">🐰</span>
+      <span class="pet-hat" id="slot-hat"></span>
+      <span class="pet-glasses" id="slot-glasses"></span>
+      <span class="pet-neck" id="slot-neck"></span>
+      <span class="pet-side" id="slot-side"></span>
+    </div>
+    <div class="pet-info">
+      <div class="pet-speech" id="pet-speech">嗨！寫對筆順賺星星，幫我換上新衣服吧！</div>
+    </div>
+  </div>
+
+  <!-- 玩偶與配飾商店 -->
+  <div class="shop-panel" id="shop-panel">
+    <div class="shop-section-title">🐾 選擇小玩偶夥伴（點擊兌換或切換）</div>
+    <div class="shop-grid" id="pet-grid"></div>
+    <div class="shop-section-title">🎀 可愛配飾（點擊兌換，再點一次穿戴／脫下）</div>
+    <div class="shop-grid" id="acc-grid"></div>
+  </div>
 
   <!-- 課次選擇選單 -->
   <div class="lesson-bar">
     <select id="lesson-select" class="lesson-select" onchange="changeLesson()">
-      <option value="1">第一課（16字）</option>
-      <option value="2">第二課（16字）</option>
-      <option value="3">第三課（17字）</option>
-      <option value="4">第四課（17字）</option>
-      <option value="5">第五課（16字）</option>
-      <option value="6">第六課（17字）</option>
-      <option value="7">第七課（18字）</option>
+      <option value="1">第一課（18字）</option>
+      <option value="2">第二課（18字）</option>
+      <option value="3">第三課（18字）</option>
+      <option value="4">第四課（19字）</option>
+      <option value="5">第五課（18字）</option>
+      <option value="6">第六課（20字）</option>
+      <option value="7">第七課（19字）</option>
       <option value="8">第八課（18字）</option>
-      <option value="9">第九課（17字）</option>
-      <option value="10">第十課（18字）</option>
-      <option value="11">第十一課（18字）</option>
-      <option value="12">第十二課（18字）</option>
+      <option value="9">第九課（19字）</option>
+      <option value="10">第十課（19字）</option>
+      <option value="11">第十一課（19字）</option>
+      <option value="12">第十二課（19字）</option>
     </select>
   </div>
 
-  <!-- 家長／孩子自訂生字區 -->
+  <!-- 自訂生字區 -->
   <div class="custom-bar">
     <input type="text" id="custom-input" placeholder="或在此輸入額外練習生字">
     <button class="btn" onclick="loadCustomChars()">載入生字</button>
@@ -237,18 +402,18 @@
 
   <!-- 三階段練習模式切換 -->
   <div class="mode-tabs">
-    <button class="tab-btn active" id="tab-demo" onclick="setMode('demo')">1. 看筆順示範</button>
+    <button class="tab-btn active" id="tab-demo" onclick="setMode('demo')">1. 看示範</button>
     <button class="tab-btn" id="tab-trace" onclick="setMode('trace')">2. 描紅練習</button>
-    <button class="tab-btn" id="tab-dictation" onclick="setMode('dictation')">3. 默寫挑戰</button>
+    <button class="tab-btn" id="tab-dictation" onclick="setMode('dictation')">3. 默寫(雙倍星)</button>
   </div>
 
   <!-- 田字格手寫區 -->
   <div class="grid-wrapper">
-    <svg class="grid-lines" width="100%" height="100%" viewBox="0 0 300 300">
-      <line x1="150" y1="0" x2="150" y2="300" stroke="#FCA5A5" stroke-width="2" stroke-dasharray="6,6"/>
-      <line x1="0" y1="150" x2="300" y2="150" stroke="#FCA5A5" stroke-width="2" stroke-dasharray="6,6"/>
-      <line x1="0" y1="0" x2="300" y2="300" stroke="#FEE2E2" stroke-width="1.5" stroke-dasharray="4,4"/>
-      <line x1="300" y1="0" x2="0" y2="300" stroke="#FEE2E2" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <svg class="grid-lines" width="100%" height="100%" viewBox="0 0 280 280">
+      <line x1="140" y1="0" x2="140" y2="280" stroke="#FCA5A5" stroke-width="2" stroke-dasharray="6,6"/>
+      <line x1="0" y1="140" x2="280" y2="140" stroke="#FCA5A5" stroke-width="2" stroke-dasharray="6,6"/>
+      <line x1="0" y1="0" x2="280" y2="280" stroke="#FEE2E2" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <line x1="280" y1="0" x2="0" y2="280" stroke="#FEE2E2" stroke-width="1.5" stroke-dasharray="4,4"/>
     </svg>
     <div id="character-target"></div>
   </div>
@@ -257,7 +422,7 @@
 
   <div class="controls">
     <button class="btn btn-speak" onclick="speakChar()">🔊 唸出國字</button>
-    <button class="btn btn-secondary" onclick="resetCurrent()">🔄 重新練習本字</button>
+    <button class="btn btn-secondary" onclick="resetCurrent()">🔄 重寫本字</button>
     <button class="btn" onclick="nextChar()">➡️ 下一個字</button>
   </div>
 
@@ -278,14 +443,130 @@
       12: ['烈', '暈', '昏', '艙', '途', '捲', '喪', '獸', '渾', '擱', '礁', '筏', '塌', '捏', '燒', '白', '烤', '爐', '欲']
     };
 
+    // 玩偶與配飾商品清單
+    const petCatalog = [
+      { id: 'rabbit', emoji: '🐰', name: '小白兔', price: 0 },
+      { id: 'bear', emoji: '🐻', name: '小棕熊', price: 15 },
+      { id: 'cat', emoji: '🐱', name: '小橘貓', price: 25 },
+      { id: 'unicorn', emoji: '🦄', name: '獨角獸', price: 40 }
+    ];
+
+    const accCatalog = [
+      { id: 'bow', emoji: '🎀', name: '蝴蝶結', slot: 'hat', price: 8 },
+      { id: 'crown', emoji: '👑', name: '小皇冠', slot: 'hat', price: 15 },
+      { id: 'hat', emoji: '🎩', name: '魔術帽', slot: 'hat', price: 12 },
+      { id: 'glasses', emoji: '🕶️', name: '酷墨鏡', slot: 'glasses', price: 10 },
+      { id: 'scarf', emoji: '🧣', name: '暖圍巾', slot: 'neck', price: 10 },
+      { id: 'medal', emoji: '🏅', name: '金牌章', slot: 'neck', price: 18 },
+      { id: 'bag', emoji: '🎒', name: '小書包', slot: 'side', price: 12 },
+      { id: 'wand', emoji: '🪄', name: '魔法棒', slot: 'side', price: 20 }
+    ];
+
+    // 讀取存檔狀態
+    let stars = parseInt(localStorage.getItem('stroke_stars') || '0');
+    let ownedPets = JSON.parse(localStorage.getItem('stroke_owned_pets') || '["rabbit"]');
+    let currentPet = localStorage.getItem('stroke_current_pet') || 'rabbit';
+    let ownedAccs = JSON.parse(localStorage.getItem('stroke_owned_accs') || '[]');
+    let equippedAccs = JSON.parse(localStorage.getItem('stroke_equipped_accs') || '{"hat":"","glasses":"","neck":"","side":""}');
+
     let chars = lessonsData[1];
     let currentIndex = 0;
-    let currentMode = 'demo'; // demo | trace | dictation
+    let currentMode = 'demo';
     let writer = null;
-    let stars = parseInt(localStorage.getItem('stroke_stars') || '0');
     let completedSet = new Set();
 
-    document.getElementById('star-count').textContent = stars;
+    function savePetState() {
+      localStorage.setItem('stroke_stars', stars);
+      localStorage.setItem('stroke_owned_pets', JSON.stringify(ownedPets));
+      localStorage.setItem('stroke_current_pet', currentPet);
+      localStorage.setItem('stroke_owned_accs', JSON.stringify(ownedAccs));
+      localStorage.setItem('stroke_equipped_accs', JSON.stringify(equippedAccs));
+      document.getElementById('star-count').textContent = stars;
+    }
+
+    function renderPetStage() {
+      const petObj = petCatalog.find(p => p.id === currentPet) || petCatalog[0];
+      document.getElementById('pet-base').textContent = petObj.emoji;
+      ['hat', 'glasses', 'neck', 'side'].forEach(slot => {
+        const accId = equippedAccs[slot];
+        const accObj = accCatalog.find(a => a.id === accId);
+        document.getElementById('slot-' + slot).textContent = accObj ? accObj.emoji : '';
+      });
+    }
+
+    function renderShop() {
+      const petGrid = document.getElementById('pet-grid');
+      petGrid.innerHTML = '';
+      petCatalog.forEach(pet => {
+        const isOwned = ownedPets.includes(pet.id);
+        const isEquipped = currentPet === pet.id;
+        const div = document.createElement('div');
+        div.className = 'shop-item' + (isOwned ? ' owned' : '') + (isEquipped ? ' equipped' : '');
+        div.innerHTML = `
+          <span class="shop-emoji">${pet.emoji}</span>
+          <div class="shop-name">${pet.name}</div>
+          <div class="shop-price">${isEquipped ? '使用中' : (isOwned ? '點擊切換' : '⭐ ' + pet.price)}</div>
+        `;
+        div.onclick = () => {
+          if (isOwned) {
+            currentPet = pet.id;
+            document.getElementById('pet-speech').textContent = `你好呀！我是${pet.name}，一起加油練字吧！`;
+          } else if (stars >= pet.price) {
+            stars -= pet.price;
+            ownedPets.push(pet.id);
+            currentPet = pet.id;
+            document.getElementById('pet-speech').textContent = `🎉 成功解鎖新夥伴「${pet.name}」！`;
+          } else {
+            document.getElementById('pet-speech').textContent = `星星還差 ${pet.price - stars} 顆喔，多寫幾個字就能換啦！`;
+            return;
+          }
+          savePetState();
+          renderPetStage();
+          renderShop();
+        };
+        petGrid.appendChild(div);
+      });
+
+      const accGrid = document.getElementById('acc-grid');
+      accGrid.innerHTML = '';
+      accCatalog.forEach(acc => {
+        const isOwned = ownedAccs.includes(acc.id);
+        const isEquipped = equippedAccs[acc.slot] === acc.id;
+        const div = document.createElement('div');
+        div.className = 'shop-item' + (isOwned ? ' owned' : '') + (isEquipped ? ' equipped' : '');
+        div.innerHTML = `
+          <span class="shop-emoji">${acc.emoji}</span>
+          <div class="shop-name">${acc.name}</div>
+          <div class="shop-price">${isEquipped ? '穿戴中' : (isOwned ? '點擊穿戴' : '⭐ ' + acc.price)}</div>
+        `;
+        div.onclick = () => {
+          if (isOwned) {
+            equippedAccs[acc.slot] = isEquipped ? '' : acc.id;
+            document.getElementById('pet-speech').textContent = isEquipped ? `已脫下${acc.name}` : `哇！戴上${acc.name}真好看！`;
+          } else if (stars >= acc.price) {
+            stars -= acc.price;
+            ownedAccs.push(acc.id);
+            equippedAccs[acc.slot] = acc.id;
+            document.getElementById('pet-speech').textContent = `🎉 獲得新配飾「${acc.name}」，馬上戴起來！`;
+          } else {
+            document.getElementById('pet-speech').textContent = `還差 ${acc.price - stars} 顆星就能買「${acc.name}」囉！`;
+            return;
+          }
+          savePetState();
+          renderPetStage();
+          renderShop();
+        };
+        accGrid.appendChild(div);
+      });
+    }
+
+    function toggleShop() {
+      const panel = document.getElementById('shop-panel');
+      panel.classList.toggle('open');
+      if (panel.classList.contains('open')) {
+        renderShop();
+      }
+    }
 
     function changeLesson() {
       const lessonNum = document.getElementById('lesson-select').value;
@@ -351,13 +632,12 @@
       target.innerHTML = '';
       const ch = chars[currentIndex];
       const msgEl = document.getElementById('status-msg');
-
       const showOutline = (currentMode !== 'dictation');
 
       writer = HanziWriter.create('character-target', ch, {
-        width: 292,
-        height: 292,
-        padding: 18,
+        width: 272,
+        height: 272,
+        padding: 16,
         showOutline: showOutline,
         showCharacter: (currentMode === 'demo'),
         strokeAnimationSpeed: 0.9,
@@ -377,14 +657,14 @@
         speakChar();
         writer.animateCharacter({
           onComplete: () => {
-            msgEl.textContent = `示範完成！可點選「2. 描紅練習」開始寫字`;
+            msgEl.textContent = `示範完成！點選「2. 描紅練習」或「3. 默寫」賺星星`;
           }
         });
       } else {
         msgEl.style.color = '#D97706';
         msgEl.textContent = currentMode === 'trace'
           ? `請沿著灰色字形描寫「${ch}」`
-          : `默寫挑戰！請寫出「${ch}」`;
+          : `默寫挑戰（星星雙倍）！請寫出「${ch}」`;
         speakChar();
         writer.quiz({
           onMistake: function() {
@@ -396,14 +676,15 @@
             msgEl.textContent = `很棒！還剩 ${strokeData.strokesRemaining} 筆`;
           },
           onComplete: function(summaryData) {
-            const earned = summaryData.totalMistakes === 0 ? 3 : (summaryData.totalMistakes <= 2 ? 2 : 1);
+            let base = summaryData.totalMistakes === 0 ? 3 : (summaryData.totalMistakes <= 2 ? 2 : 1);
+            const earned = (currentMode === 'dictation') ? base * 2 : base;
             stars += earned;
-            localStorage.setItem('stroke_stars', stars);
-            document.getElementById('star-count').textContent = stars;
+            savePetState();
             completedSet.add(ch);
             renderCharList();
             msgEl.style.color = '#059669';
             msgEl.textContent = `🎉 太棒了！完成「${ch}」，獲得 ${earned} 顆星！`;
+            document.getElementById('pet-speech').textContent = `好厲害！拿到 ${earned} 顆星，現在共有 ${stars} 顆星囉！`;
           }
         });
       }
@@ -420,6 +701,8 @@
     }
 
     // 啟動初始化
+    savePetState();
+    renderPetStage();
     renderCharList();
     initWriter();
   </script>
